@@ -23,21 +23,37 @@ class MarksheetCtl(BaseCtl):
     def input_validation(self, request):
         input_error = self.form.get("input_error")
         input_error['error'] = False
-        if (DataValidator.is_null(request.POST.get("roll_number", ''))):
+        if DataValidator.is_null(request.POST.get("roll_number", '')):
             input_error['roll_number'] = 'roll_number is required'
             input_error['error'] = True
-        if (DataValidator.is_null(self.form['student_id']) or request.POST.get("studentId") == "0"):
+        # elif not DataValidator.is_roll(request.POST.get('roll_number', '')):
+        #     input_error['roll_number'] = 'roll_number is required'
+        #     input_error['error'] = True
+
+        if DataValidator.is_null(self.form['student_id']) or request.POST.get("studentId") == "0":
             input_error['student_id'] = 'Student name is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("physics", ''))):
+        if DataValidator.is_null(request.POST.get("physics", '')):
             input_error['physics'] = 'physics is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("chemistry", ''))):
+        # elif not DataValidator.is_check(request.POST.get('physics', '')):
+        #     input_error['physics'] = 'physics is required'
+        #     input_error['error'] = True
+
+        if DataValidator.is_null(request.POST.get("chemistry", '')):
             input_error['chemistry'] = 'chemistry is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("maths", ''))):
+        # elif not DataValidator.is_check(request.POST.get('chemistry', '')):
+        #     input_error['chemistry'] = 'Chemistry is required'
+        #     input_error['error'] = True
+
+        if DataValidator.is_null(request.POST.get("maths", '')):
             input_error['maths'] = 'maths is required'
             input_error['error'] = True
+        # elif not DataValidator.is_check(request.POST.get('maths', '')):
+        #     input_error['maths'] = 'Maths is required'
+        #     input_error['error'] = True
+
         return input_error['error']
 
     def request_to_form(self, request):
@@ -52,11 +68,8 @@ class MarksheetCtl(BaseCtl):
         obj.id = self.form['id']
         obj.roll_number = self.form['roll_number']
         obj.student_id = int(self.form['student_id'])
-
         student = StudentService().get(self.form['student_id'])
-
         obj.student_name = student.first_name + " " + student.last_name
-
         obj.physics = self.form['physics']
         obj.chemistry = self.form['chemistry']
         obj.maths = self.form['maths']

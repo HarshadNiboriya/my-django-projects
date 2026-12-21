@@ -7,7 +7,7 @@ from ..service.marksheet_service import MarksheetService
 class MarksheetListCtl(BaseCtl):
 
     def request_to_form(self, request):
-        self.form['student_name'] = request.POST.get('student_name')
+        self.form['roll_number'] = request.POST.get('roll_number')
 
     def display(self, request,params = {}):
         marksheet_list = self.get_service().search(self.form)

@@ -37,6 +37,3 @@ def action(request, page, operation='', id=0):
     return ctl_obj.execute(request, params={'operation': operation, 'id': id})
 
 
-
-
-

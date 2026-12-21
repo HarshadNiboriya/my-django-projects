@@ -24,7 +24,7 @@ class EmailBuilder:
     def forgot_password(params):
         msg = ""
         msg += "Password Recovery\n"
-        msg += f"Hi {params.firstName} {params.lastName}, here are your login details:\n\n"
-        msg += f"Login ID: {params.loginId}\n"
-        msg += f"Password: {params.password}\n"
+        msg += f"Hi {params['firstName']} {params['lastName']}, Here are your log in details.\n\n"
+        msg += f"Login ID: {params['loginId']}\n"
+        msg += f"Password: {params['password']}\n"
         return msg

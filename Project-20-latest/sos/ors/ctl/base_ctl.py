@@ -59,7 +59,7 @@ class BaseCtl:
                 self.model_to_form(obj)
 
             return self.display(request, params)
-
+ 
         if request.method == "POST":
 
             self.request_to_form(request)
@@ -68,3 +68,4 @@ class BaseCtl:
                 return render(request, self.get_template(), {'form': self.form, "preload_data": self.preload(request)})
 
             return self.submit(request, params)
+

@@ -147,6 +147,14 @@ class Marksheet(models.Model):
         db_table = 'sos_marksheet'
 
 
+class Employee(models.Model):
+    attendance_id = models.IntegerField()
+    employee_id = models.IntegerField()
+    date = models.IntegerField()
+    checkIn = models.CharField(max_length=50)
+    status = models.CharField(max_length=50)
+
+
 
 
 

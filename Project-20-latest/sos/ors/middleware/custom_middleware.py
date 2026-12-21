@@ -9,11 +9,13 @@ class FrontCtlMiddleware:
     def __call__(self, request):
         print('Front Ctl Middleware')
 
-        if request.path_info in ['/', '/ors/signin/', '/ors/signup/', '/ors/welcome/', '/ors/logout/']:
+        if request.path_info in ['/', '/ors/Login/', '/ors/Registration/', '/ors/Welcome/','/ors/ForgetPassword/']:
             return self.get_response(request)
 
         if request.session.get('first_name', None) == None:
-            message = 'Session expired... plz login again..!!'
+
+            message = 'Session expired... plz   login again..!!'
             return render(request, 'login.html', {'message': message})
 
         return self.get_response(request)
+
